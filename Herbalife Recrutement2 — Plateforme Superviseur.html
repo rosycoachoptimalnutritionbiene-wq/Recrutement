@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Plateforme de recrutement Herbalife — Superviseur Guadeloupe">
+<title>Herbalife Recrutement — Plateforme Superviseur</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --green: #1D9E75;
+    --green-dark: #0F6E56;
+    --green-light: #E1F5EE;
+    --green-50: #F4FBF8;
+    --accent: #D85A30;
+    --accent-light: #FAECE7;
+    --bg: #FAFAF7;
+    --surface: #FFFFFF;
+    --text: #1a1a1a;
+    --text-muted: #666;
+    --text-light: #999;
+    --border: #E5E5E0;
+    --border-strong: #D0D0CB;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+    --shadow: 0 4px 12px rgba(0,0,0,0.08);
+    --shadow-lg: 0 10px 40px rgba(0,0,0,0.12);
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  .app-header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    font-size: 17px;
+  }
+  .logo-icon {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--green), var(--green-dark));
+    color: white; display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 18px;
+  }
+  .logo-sub { font-size: 11px; color: var(--text-muted); font-weight: 400; letter-spacing: 0.5px; text-transform: uppercase; }
+
+  .nav-tabs { display: flex; gap: 4px; }
+  .nav-tab {
+    padding: 8px 14px; border-radius: var(--radius-sm);
+    font-size: 14px; color: var(--text-muted);
+    cursor: pointer; border: none; background: transparent;
+    font-weight: 500; transition: all 0.15s;
+  }
+  .nav-tab:hover { background: var(--green-50); color: var(--green-dark); }
+  .nav-tab.active { background: var(--green); color: white; }
+
+  .container { max-width: 1200px; margin: 0 auto; padding: 28px 24px; }
+
+  .view { display: none; animation: fadeIn 0.3s ease; }
+  .view.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  h1 { font-size: 28px; font-weight: 700; margin-bottom: 6px; letter-spacing: -0.5px; }
+  h2 { font-size: 20px; font-weight: 600; margin-bottom: 14px; }
+  h3 { font-size: 16px; font-weight: 600; margin-bottom: 10px; }
+  .subtitle { color: var(--text-muted); font-size: 15px; margin-bottom: 24px; }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    transition: all 0.2s;
+  }
+  .stat-card:hover { box-shadow: var(--shadow); border-color: var(--border-strong); }
+  .stat-label { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; font-weight: 500; }
+  .stat-value { font-size: 28px; font-weight: 700; color: var(--text); }
+  .stat-trend { font-size: 12px; color: var(--green-dark); margin-top: 4px; }
+
+  .section-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 16px;
+  }
+
+  .btn {
+    padding: 10px 18px; border-radius: var(--radius-sm);
+    font-size: 14px; font-weight: 500;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer; transition: all 0.15s;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn:hover { background: var(--bg); border-color: var(--text-muted); }
+  .btn-primary {
+    background: var(--green); color: white; border-color: var(--green);
+  }
+  .btn-primary:hover { background: var(--green-dark); border-color: var(--green-dark); }
+  .btn-accent {
+    background: var(--accent); color: white; border-color: var(--accent);
+  }
+  .btn-sm { padding: 6px 12px; font-size: 13px; }
+  .btn-icon { width: 32px; height: 32px; padding: 0; justify-content: center; }
+  .btn-danger { color: #c03; border-color: #f4c1c1; }
+  .btn-danger:hover { background: #fef0f0; }
+
+  .offers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+  }
+  .offer-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .offer-card:hover { box-shadow: var(--shadow); }
+  .offer-badge {
+    display: inline-block; padding: 4px 10px;
+    background: var(--green-light); color: var(--green-dark);
+    font-size: 11px; font-weight: 600; letter-spacing: 0.5px;
+    text-transform: uppercase;
+    border-radius: 20px; margin-bottom: 10px;
+  }
+  .offer-title { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+  .offer-desc { font-size: 13px; color: var(--text-muted); margin-bottom: 14px; line-height: 1.5; min-height: 40px; }
+  .offer-meta { display: flex; gap: 16px; font-size: 12px; color: var(--text-light); padding-top: 12px; border-top: 1px solid var(--border); margin-bottom: 12px; }
+  .offer-meta span { display: flex; align-items: center; gap: 4px; }
+  .offer-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+  .empty-state {
+    text-align: center; padding: 60px 20px;
+    background: var(--surface); border-radius: var(--radius);
+    border: 2px dashed var(--border);
+  }
+  .empty-state-icon { font-size: 48px; margin-bottom: 14px; opacity: 0.4; }
+  .empty-state h3 { margin-bottom: 6px; }
+  .empty-state p { color: var(--text-muted); margin-bottom: 20px; }
+
+  .form-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .form-section { margin-bottom: 24px; }
+  .form-section-title {
+    font-size: 13px; font-weight: 600; color: var(--green-dark);
+    text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px;
+    padding-bottom: 8px; border-bottom: 2px solid var(--green-light);
+  }
+  .form-group { margin-bottom: 16px; }
+  .form-label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px; color: var(--text); }
+  .form-label .required { color: #c03; }
+  .form-input, .form-textarea, .form-select {
+    width: 100%; padding: 10px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    font-size: 14px; font-family: inherit;
+    background: var(--surface);
+    transition: all 0.15s;
+  }
+  .form-input:focus, .form-textarea:focus, .form-select:focus {
+    outline: none; border-color: var(--green); box-shadow: 0 0 0 3px rgba(29, 158, 117, 0.1);
+  }
+  .form-textarea { resize: vertical; min-height: 80px; font-family: inherit; }
+  .form-hint { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+  .checkbox-group { display: flex; flex-direction: column; gap: 8px; }
+  .checkbox-label {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 10px 12px; border: 1px solid var(--border);
+    border-radius: var(--radius-sm); cursor: pointer;
+    transition: all 0.15s; font-size: 13px;
+  }
+  .checkbox-label:hover { background: var(--green-50); border-color: var(--green); }
+  .checkbox-label input { margin-top: 2px; accent-color: var(--green); cursor: pointer; }
+  .checkbox-label input:checked + span { color: var(--green-dark); font-weight: 500; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+
+  .form-actions { display: flex; gap: 10px; justify-content: flex-end; padding-top: 20px; border-top: 1px solid var(--border); }
+
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.5);
+    display: none; align-items: center; justify-content: center;
+    z-index: 1000; padding: 20px;
+  }
+  .modal-overlay.active { display: flex; animation: fadeIn 0.2s ease; }
+  .modal {
+    background: var(--surface); border-radius: var(--radius);
+    max-width: 600px; width: 100%;
+    max-height: 90vh; overflow-y: auto;
+    box-shadow: var(--shadow-lg);
+  }
+  .modal-header {
+    padding: 20px 24px; border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    position: sticky; top: 0; background: var(--surface); z-index: 1;
+  }
+  .modal-title { font-size: 17px; font-weight: 600; }
+  .modal-close {
+    background: transparent; border: none; font-size: 22px;
+    cursor: pointer; color: var(--text-muted); padding: 4px 8px;
+    border-radius: var(--radius-sm);
+  }
+  .modal-close:hover { background: var(--bg); }
+  .modal-body { padding: 24px; }
+
+  .share-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 16px; }
+  .share-btn {
+    padding: 14px; border: 1px solid var(--border);
+    border-radius: var(--radius-sm); background: var(--surface);
+    cursor: pointer; font-size: 14px; font-weight: 500;
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    transition: all 0.15s;
+    color: var(--text);
+  }
+  .share-btn:hover { background: var(--bg); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+  .share-btn .icon { font-size: 24px; }
+  .share-btn.whatsapp:hover { color: #25D366; border-color: #25D366; }
+  .share-btn.facebook:hover { color: #1877F2; border-color: #1877F2; }
+  .share-btn.linkedin:hover { color: #0A66C2; border-color: #0A66C2; }
+  .share-btn.telegram:hover { color: #0088cc; border-color: #0088cc; }
+
+  .link-box {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 12px;
+    font-family: monospace; font-size: 12px;
+    word-break: break-all; margin-bottom: 12px;
+    color: var(--text-muted);
+  }
+
+  .toast {
+    position: fixed; bottom: 24px; right: 24px;
+    background: var(--text); color: white;
+    padding: 14px 18px; border-radius: var(--radius-sm);
+    font-size: 14px; box-shadow: var(--shadow-lg);
+    z-index: 2000; opacity: 0; transform: translateY(20px);
+    transition: all 0.3s;
+    max-width: 340px;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+  .toast.success { background: var(--green-dark); }
+  .toast.error { background: #c03; }
+
+  .candidate-row {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    display: grid;
+    grid-template-columns: auto 1fr auto auto;
+    gap: 16px;
+    align-items: center;
+  }
+  .candidate-avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: var(--green-light); color: var(--green-dark);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 600; font-size: 14px;
+  }
+  .candidate-info { min-width: 0; }
+  .candidate-name { font-weight: 600; font-size: 15px; }
+  .candidate-meta { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .status-pill {
+    padding: 4px 10px; border-radius: 12px;
+    font-size: 11px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .status-new { background: #E6F1FB; color: #0C447C; }
+  .status-scheduled { background: var(--accent-light); color: var(--accent); }
+  .status-done { background: var(--green-light); color: var(--green-dark); }
+
+  .candidate-detail {
+    background: var(--bg); padding: 14px;
+    border-radius: var(--radius-sm); margin-bottom: 12px;
+  }
+  .candidate-detail-label { font-size: 11px; text-transform: uppercase; color: var(--text-muted); font-weight: 600; letter-spacing: 0.5px; margin-bottom: 4px; }
+  .candidate-detail-value { font-size: 14px; }
+
+  .public-hero {
+    background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%);
+    color: white;
+    padding: 50px 24px 60px;
+    text-align: center;
+    margin: -28px -24px 30px;
+    border-radius: 0 0 28px 28px;
+  }
+  .public-hero h1 { color: white; font-size: 32px; margin-bottom: 10px; }
+  .public-hero p { font-size: 16px; opacity: 0.95; max-width: 540px; margin: 0 auto; }
+  .public-hero-badge {
+    display: inline-block; padding: 6px 14px;
+    background: rgba(255,255,255,0.2); border-radius: 20px;
+    font-size: 12px; font-weight: 600; letter-spacing: 1px;
+    text-transform: uppercase; margin-bottom: 16px;
+  }
+
+  .mission-block {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 16px;
+    border-left: 4px solid var(--green);
+  }
+  .mission-block-num {
+    display: inline-block;
+    width: 28px; height: 28px;
+    background: var(--green); color: white;
+    border-radius: 50%;
+    text-align: center; line-height: 28px;
+    font-weight: 700; font-size: 13px;
+    margin-right: 8px;
+  }
+  .mission-block h3 { display: flex; align-items: center; margin-bottom: 12px; }
+  .mission-block ul { list-style: none; padding-left: 36px; }
+  .mission-block li { padding: 6px 0; font-size: 14px; position: relative; }
+  .mission-block li::before {
+    content: '✓'; color: var(--green);
+    position: absolute; left: -20px; font-weight: 700;
+  }
+
+  .calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 8px;
+  }
+  .slot {
+    padding: 10px; border: 1px solid var(--border);
+    border-radius: var(--radius-sm); text-align: center;
+    cursor: pointer; font-size: 13px;
+    background: var(--surface); transition: all 0.15s;
+  }
+  .slot:hover { border-color: var(--green); background: var(--green-50); }
+  .slot.selected { background: var(--green); color: white; border-color: var(--green); }
+  .slot-day { font-size: 11px; color: var(--text-muted); text-transform: uppercase; }
+  .slot-date { font-weight: 600; font-size: 14px; }
+  .slot-time { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .slot.selected .slot-day, .slot.selected .slot-time { color: rgba(255,255,255,0.9); }
+
+  .success-screen {
+    text-align: center; padding: 40px 20px;
+  }
+  .success-icon {
+    width: 80px; height: 80px; margin: 0 auto 20px;
+    background: var(--green-light); color: var(--green-dark);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 40px; font-weight: 700;
+  }
+
+  .filter-bar {
+    display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap;
+  }
+  .filter-bar .form-input { flex: 1; min-width: 200px; }
+
+  .about-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px; margin-bottom: 24px;
+  }
+  .feature-box {
+    padding: 20px; border: 1px solid var(--border);
+    border-radius: var(--radius); background: var(--surface);
+  }
+  .feature-box-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: var(--green-light); color: var(--green-dark);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; margin-bottom: 12px;
+  }
+  .feature-box h3 { margin-bottom: 6px; }
+  .feature-box p { font-size: 13px; color: var(--text-muted); }
+
+  @media (max-width: 700px) {
+    .app-header { flex-direction: column; gap: 10px; padding: 12px; }
+    .nav-tabs { width: 100%; overflow-x: auto; }
+    h1 { font-size: 24px; }
+    .candidate-row { grid-template-columns: auto 1fr; }
+    .candidate-row > :nth-child(3), .candidate-row > :nth-child(4) { grid-column: span 2; }
+    .container { padding: 20px 16px; }
+    .public-hero { margin: -20px -16px 24px; padding: 40px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="app-header" id="app-header">
+  <div class="logo">
+    <div class="logo-icon">H</div>
+    <div>
+      <div>Herbalife Recrutement</div>
+      <div class="logo-sub">Plateforme superviseur</div>
+    </div>
+  </div>
+  <nav class="nav-tabs" id="main-nav">
+    <button class="nav-tab active" data-view="dashboard">Tableau de bord</button>
+    <button class="nav-tab" data-view="offers">Mes offres</button>
+    <button class="nav-tab" data-view="candidates">Candidats</button>
+    <button class="nav-tab" data-view="calendar">RDV</button>
+    <button class="nav-tab" data-view="settings">Paramètres</button>
+  </nav>
+</header>
+
+<div class="container">
+
+<div class="view active" id="view-dashboard">
+  <div id="setup-alert" style="display:none;background:#FAEEDA;border:1px solid #EF9F27;border-radius:var(--radius);padding:14px 18px;margin-bottom:20px;font-size:14px;">
+    ⚙️ <strong>Configuration requise :</strong> Allez dans <strong>Réglages</strong> pour renseigner l'URL de votre site — sans cela, vos liens de partage ne fonctionneront pas une fois en ligne.
+    <button onclick="switchView('settings')" style="margin-left:12px;padding:4px 12px;border-radius:var(--radius-sm);border:1px solid #854F0B;background:transparent;color:#854F0B;cursor:pointer;font-size:13px;">Configurer →</button>
+  </div>
+  <h1>Bonjour Coach Rosy 👋</h1>
+  <p class="subtitle">Voici un aperçu de votre activité de recrutement Herbalife.</p>
+
+  <div class="stats-grid" id="stats-container"></div>
+
+  <div class="about-grid">
+    <div class="feature-box">
+      <div class="feature-box-icon">📋</div>
+      <h3>Créer une offre</h3>
+      <p>Déposez votre projet avec mission, profil requis et parcours de recrutement structuré.</p>
+      <button class="btn btn-primary btn-sm" style="margin-top:12px" onclick="switchView('offers'); openOfferModal()">Nouvelle offre</button>
+    </div>
+    <div class="feature-box">
+      <div class="feature-box-icon">📤</div>
+      <h3>Partager partout</h3>
+      <p>1 lien unique pour WhatsApp, Facebook, LinkedIn, Telegram, Instagram, SMS…</p>
+      <button class="btn btn-sm" style="margin-top:12px" onclick="switchView('offers')">Voir mes liens</button>
+    </div>
+    <div class="feature-box">
+      <div class="feature-box-icon">📅</div>
+      <h3>RDV automatiques</h3>
+      <p>Le candidat choisit son créneau, vous recevez l'alerte sur WhatsApp au 0691 25 22 69.</p>
+      <button class="btn btn-sm" style="margin-top:12px" onclick="switchView('calendar')">Voir le calendrier</button>
+    </div>
+  </div>
+
+  <h2 style="margin-top: 28px;">Activité récente</h2>
+  <div id="recent-activity"></div>
+</div>
+
+<div class="view" id="view-offers">
+  <div class="section-header">
+    <div>
+      <h1>Mes offres de recrutement</h1>
+      <p class="subtitle">Créez, partagez et gérez vos projets porte-d'entrée Herbalife.</p>
+    </div>
+    <button class="btn btn-primary" onclick="openOfferModal()">+ Nouvelle offre</button>
+  </div>
+  <div id="offers-container"></div>
+</div>
+
+<div class="view" id="view-candidates">
+  <div class="section-header">
+    <div>
+      <h1>Candidatures reçues</h1>
+      <p class="subtitle">Toutes les candidatures envoyées via vos offres.</p>
+    </div>
+  </div>
+  <div class="filter-bar">
+    <input type="text" class="form-input" id="candidate-search" placeholder="Rechercher par nom ou email...">
+    <select class="form-select" id="candidate-filter" style="max-width:220px">
+      <option value="all">Tous les statuts</option>
+      <option value="new">Nouveau</option>
+      <option value="scheduled">RDV planifié</option>
+      <option value="done">Entretien effectué</option>
+    </select>
+  </div>
+  <div id="candidates-container"></div>
+</div>
+
+<div class="view" id="view-calendar">
+  <h1>Rendez-vous planifiés</h1>
+  <p class="subtitle">Les entretiens téléphoniques planifiés par vos candidats.</p>
+  <div id="calendar-container"></div>
+</div>
+
+<div class="view" id="view-settings">
+  <h1>Paramètres</h1>
+  <p class="subtitle">Personnalisez votre plateforme de recrutement.</p>
+
+  <div class="form-card" style="max-width:680px;margin:0">
+    <div class="form-section">
+      <div class="form-section-title">Identité superviseur</div>
+      <div class="form-group">
+        <label class="form-label">Nom affiché</label>
+        <input type="text" class="form-input" id="settings-name">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">WhatsApp (notifications RDV)</label>
+          <input type="tel" class="form-input" id="settings-whatsapp" placeholder="0691 25 22 69">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-input" id="settings-email">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Zone d'activité</label>
+        <input type="text" class="form-input" id="settings-zone" placeholder="Guadeloupe">
+      </div>
+      <div class="form-group">
+        <label class="form-label">URL du site (pour les liens de partage) <span style="color:#c03">⚠ Important</span></label>
+        <input type="url" class="form-input" id="settings-baseurl" placeholder="https://votre-nom.github.io/Recrutement">
+        <div class="form-hint">Une fois votre site mis en ligne sur GitHub Pages, collez ici l'URL exacte. Sans cela, les liens de partage des offres ne seront pas corrects.</div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="form-section-title">Message d'accueil candidat</div>
+      <div class="form-group">
+        <label class="form-label">Accusé de réception automatique</label>
+        <textarea class="form-textarea" id="settings-autoreply" rows="5"></textarea>
+        <div class="form-hint">Ce message s'affiche au candidat après envoi du formulaire.</div>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn btn-primary" onclick="saveSettings()">Enregistrer</button>
+    </div>
+  </div>
+
+  <div style="margin-top: 24px; padding: 20px; background: #fef8f0; border: 1px solid #f4d9b0; border-radius: var(--radius); max-width: 680px;">
+    <h3 style="color: #8b5a00; margin-bottom: 8px;">💾 Export / Import des données</h3>
+    <p style="font-size: 13px; color: #666; margin-bottom: 12px;">Sauvegardez toutes vos offres et candidatures, ou restaurez-les sur un autre appareil.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn btn-sm" onclick="exportData()">⬇ Exporter tout (JSON)</button>
+      <button class="btn btn-sm" onclick="document.getElementById('import-file').click()">⬆ Importer</button>
+      <input type="file" id="import-file" accept=".json" style="display:none" onchange="importData(event)">
+    </div>
+    <p id="last-export-info" style="font-size:12px;color:#999;margin-top:8px;"></p>
+  </div>
+
+  <div style="margin-top: 16px; padding: 20px; background: #E6F1FB; border: 1px solid #B5D4F4; border-radius: var(--radius); max-width: 680px;">
+    <h3 style="color: #185FA5; margin-bottom: 8px;">📱 Utiliser sur plusieurs appareils (Mac + téléphone)</h3>
+    <p style="font-size: 13px; color: #444; margin-bottom: 10px;">Vos données sont sauvegardées dans votre navigateur. Pour y accéder depuis un autre appareil, suivez ces étapes :</p>
+    <ol style="font-size: 13px; color: #444; line-height: 2; padding-left: 18px;">
+      <li>Cliquez sur <strong>⬇ Exporter tout (JSON)</strong> ci-dessus</li>
+      <li>Déposez le fichier exporté dans votre <strong>Google Drive</strong></li>
+      <li>Sur l'autre appareil, téléchargez ce fichier depuis Google Drive</li>
+      <li>Cliquez sur <strong>⬆ Importer</strong> pour restaurer vos données</li>
+    </ol>
+    <p style="font-size: 12px; color: #185FA5; margin-top: 8px;">💡 Conseil : exportez après chaque session de travail importante pour ne rien perdre.</p>
+  </div>
+</div>
+
+<div class="view" id="view-public">
+  <div id="public-offer-container"></div>
+</div>
+
+</div>
+
+<div class="modal-overlay" id="modal-offer">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="offer-modal-title">Nouvelle offre de recrutement</div>
+      <button class="modal-close" onclick="closeModal('modal-offer')">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-section">
+        <div class="form-section-title">Informations générales</div>
+        <div class="form-group">
+          <label class="form-label">Nom du projet <span class="required">*</span></label>
+          <input type="text" class="form-input" id="offer-title" placeholder="Ex : Snack-bar vegan Herbalife Basse-Terre">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Catégorie</label>
+            <select class="form-select" id="offer-category">
+              <option>Bien-être actif</option>
+              <option>Restauration vegan</option>
+              <option>Pâtisserie créole</option>
+              <option>Esthétique</option>
+              <option>Événementiel</option>
+              <option>Autre</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Localisation</label>
+            <input type="text" class="form-input" id="offer-location" placeholder="Ex : Basse-Terre, Guadeloupe">
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title">Partie 1 — La mission / Le projet</div>
+        <div class="form-group">
+          <label class="form-label">Description de la mission <span class="required">*</span></label>
+          <textarea class="form-textarea" id="offer-mission" rows="4" placeholder="Décrivez le projet : objectifs, lieu, produits, clientèle visée..."></textarea>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title">Partie 2 — Le profil requis</div>
+        <div class="form-group">
+          <label class="form-label">Postes recherchés <span class="required">*</span></label>
+          <input type="text" class="form-input" id="offer-positions" placeholder="Ex : Barista, conseiller nutrition, manager">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Qualités et compétences recherchées</label>
+          <textarea class="form-textarea" id="offer-profile" rows="3" placeholder="Dynamisme, passion pour la nutrition, sens du contact..."></textarea>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title">Partie 3 — Parcours de recrutement</div>
+        <div class="form-group">
+          <label class="form-label">Étapes proposées au candidat</label>
+          <div class="checkbox-group" id="offer-steps">
+            <label class="checkbox-label"><input type="checkbox" value="formation" checked><span>Rejoindre le système de formation du sponsor</span></label>
+            <label class="checkbox-label"><input type="checkbox" value="stage" checked><span>Stage de 2 jours d'immersion</span></label>
+            <label class="checkbox-label"><input type="checkbox" value="challenge" checked><span>Enregistrement au challenge "Contrôle de poids"</span></label>
+            <label class="checkbox-label"><input type="checkbox" value="entretien" checked><span>Entretien avec le sponsor — objectifs & plan d'action</span></label>
+            <label class="checkbox-label"><input type="checkbox" value="evolution" checked><span>Évolution : distributeur → superviseur</span></label>
+            <label class="checkbox-label"><input type="checkbox" value="plan"><span>Plan d'action hebdomadaire et mensuel personnalisé</span></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn" onclick="closeModal('modal-offer')">Annuler</button>
+        <button class="btn btn-primary" onclick="saveOffer()">Enregistrer l'offre</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-share">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Partager cette offre</div>
+      <button class="modal-close" onclick="closeModal('modal-share')">×</button>
+    </div>
+    <div class="modal-body">
+      <p style="color:var(--text-muted); font-size:14px; margin-bottom:8px;">Votre lien unique de candidature :</p>
+      <div class="link-box" id="share-link-display"></div>
+      <button class="btn btn-sm" onclick="copyShareLink()" style="margin-bottom:20px">📋 Copier le lien</button>
+      <h3>Partager sur...</h3>
+      <div class="share-grid">
+        <button class="share-btn whatsapp" onclick="shareOn('whatsapp')"><div class="icon">💬</div>WhatsApp</button>
+        <button class="share-btn facebook" onclick="shareOn('facebook')"><div class="icon">📘</div>Facebook</button>
+        <button class="share-btn linkedin" onclick="shareOn('linkedin')"><div class="icon">💼</div>LinkedIn</button>
+        <button class="share-btn telegram" onclick="shareOn('telegram')"><div class="icon">✈️</div>Telegram</button>
+        <button class="share-btn" onclick="shareOn('sms')"><div class="icon">📱</div>SMS</button>
+        <button class="share-btn" onclick="shareOn('email')"><div class="icon">📧</div>Email</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-candidate">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Détails du candidat</div>
+      <button class="modal-close" onclick="closeModal('modal-candidate')">×</button>
+    </div>
+    <div class="modal-body" id="candidate-detail-body"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = 'herbalife_recruit_v1';
+let state = {
+  settings: {
+    name: 'Coach Rosy',
+    whatsapp: '0691252269',
+    email: '',
+    zone: 'Guadeloupe',
+    baseUrl: '',
+    lastExport: null,
+    autoreply: "Bonjour et merci pour votre candidature !\n\nJ'ai bien reçu votre formulaire. Votre profil va être étudié avec attention.\n\nVous pouvez dès maintenant choisir un créneau pour un entretien téléphonique de découverte (20 à 30 min).\n\nÀ très bientôt,\nCoach Rosy — Distributrice Herbalife Guadeloupe 🌿"
+  },
+  offers: [],
+  candidates: []
+};
+
+function loadState() {
+  try {
+    const s = localStorage.getItem(STORAGE_KEY);
+    if (s) {
+      const parsed = JSON.parse(s);
+      state = { ...state, ...parsed, settings: { ...state.settings, ...(parsed.settings || {}) } };
+    }
+  } catch (e) { console.warn('Load failed', e); }
+  if (state.offers.length === 0) seedDemoData();
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+  catch (e) { console.warn('Save failed', e); }
+}
+
+function seedDemoData() {
+  state.offers = [
+    {
+      id: 'of_demo_1',
+      title: "Amical nature — marches découvertes",
+      category: "Bien-être actif",
+      location: "Guadeloupe (Basse-Terre & Grande-Terre)",
+      mission: "Création d'une association de marches découvertes et sportives à travers la Guadeloupe. Organisation d'événements hebdomadaires combinant activité physique, découverte du patrimoine naturel et initiation à la nutrition Herbalife.",
+      positions: "Animateur sportif, guide nature, coach bien-être",
+      profile: "Passion pour la nature et le sport, sens du contact, esprit communautaire, envie d'entreprendre.",
+      steps: ['formation','stage','challenge','entretien','evolution'],
+      createdAt: Date.now() - 86400000 * 3,
+      views: 12
+    }
+  ];
+  state.candidates = [];
+  saveState();
+}
+
+function uid(prefix) { return prefix + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+
+function toast(msg, type) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show ' + (type || '');
+  setTimeout(() => { t.className = 'toast'; }, 3500);
+}
+
+function switchView(name) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  const view = document.getElementById('view-' + name);
+  if (view) view.classList.add('active');
+  const tab = document.querySelector('[data-view="' + name + '"]');
+  if (tab) tab.classList.add('active');
+  if (name === 'dashboard') renderDashboard();
+  if (name === 'offers') renderOffers();
+  if (name === 'candidates') renderCandidates();
+  if (name === 'calendar') renderCalendar();
+  if (name === 'settings') renderSettings();
+}
+
+document.getElementById('main-nav').addEventListener('click', e => {
+  if (e.target.dataset.view) switchView(e.target.dataset.view);
+});
+
+function renderDashboard() {
+  const totalOffers = state.offers.length;
+  const totalCands = state.candidates.length;
+  const totalSched = state.candidates.filter(c => c.status === 'scheduled' || c.status === 'done').length;
+  const totalViews = state.offers.reduce((s,o) => s + (o.views || 0), 0);
+  document.getElementById('stats-container').innerHTML = `
+    <div class="stat-card"><div class="stat-label">Offres actives</div><div class="stat-value">${totalOffers}</div></div>
+    <div class="stat-card"><div class="stat-label">Candidatures</div><div class="stat-value">${totalCands}</div></div>
+    <div class="stat-card"><div class="stat-label">RDV planifiés</div><div class="stat-value">${totalSched}</div></div>
+    <div class="stat-card"><div class="stat-label">Vues totales</div><div class="stat-value">${totalViews}</div></div>
+    <div class="stat-card" style="border-left:3px solid var(--green)">
+      <div class="stat-label">Mon catalogue</div>
+      <div style="margin-top:6px"><a href="https://rosycoachoptimalnutritionbiene-wq.github.io/Catalogue/" target="_blank" class="btn btn-sm btn-primary">Voir →</a></div>
+    </div>
+  `;
+  const noUrl = !state.settings.baseUrl;
+  const alertEl = document.getElementById('setup-alert');
+  if (alertEl) alertEl.style.display = noUrl ? 'block' : 'none';
+  const activity = [...state.candidates].sort((a,b) => b.createdAt - a.createdAt).slice(0, 5);
+  const activityEl = document.getElementById('recent-activity');
+  if (activity.length === 0) {
+    activityEl.innerHTML = `<div class="empty-state"><div class="empty-state-icon">📭</div><h3>Aucune activité pour le moment</h3><p>Vos candidatures apparaîtront ici dès qu'elles arriveront.</p></div>`;
+  } else {
+    activityEl.innerHTML = activity.map(c => {
+      const offer = state.offers.find(o => o.id === c.offerId);
+      const initials = (c.firstname[0] + (c.lastname[0] || '')).toUpperCase();
+      return `<div class="candidate-row" onclick="viewCandidate('${c.id}')" style="cursor:pointer">
+        <div class="candidate-avatar">${initials}</div>
+        <div class="candidate-info">
+          <div class="candidate-name">${c.firstname} ${c.lastname}</div>
+          <div class="candidate-meta">A postulé à « ${offer ? offer.title : 'Offre supprimée'} »</div>
+        </div>
+        <div class="status-pill status-${c.status}">${statusLabel(c.status)}</div>
+        <div style="font-size:12px;color:var(--text-muted)">${timeAgo(c.createdAt)}</div>
+      </div>`;
+    }).join('');
+  }
+}
+
+function statusLabel(s) {
+  return { new: 'Nouveau', scheduled: 'RDV planifié', done: 'Terminé' }[s] || s;
+}
+
+function timeAgo(ts) {
+  const diff = (Date.now() - ts) / 1000;
+  if (diff < 60) return 'à l\'instant';
+  if (diff < 3600) return Math.floor(diff/60) + ' min';
+  if (diff < 86400) return Math.floor(diff/3600) + 'h';
+  return Math.floor(diff/86400) + 'j';
+}
+
+function renderOffers() {
+  const container = document.getElementById('offers-container');
+  if (state.offers.length === 0) {
+    container.innerHTML = `<div class="empty-state"><div class="empty-state-icon">📋</div><h3>Aucune offre pour le moment</h3><p>Créez votre première offre de recrutement Herbalife.</p><button class="btn btn-primary" onclick="openOfferModal()">+ Créer ma première offre</button></div>`;
+    return;
+  }
+  container.innerHTML = '<div class="offers-grid">' + state.offers.map(o => {
+    const candCount = state.candidates.filter(c => c.offerId === o.id).length;
+    return `<div class="offer-card">
+      <div class="offer-badge">${o.category}</div>
+      <div class="offer-title">${o.title}</div>
+      <div class="offer-desc">${o.mission.substring(0, 120)}${o.mission.length > 120 ? '...' : ''}</div>
+      <div class="offer-meta">
+        <span>📍 ${o.location || 'Non précisé'}</span>
+        <span>👁 ${o.views || 0} vues</span>
+        <span>👤 ${candCount} candidat${candCount > 1 ? 's' : ''}</span>
+      </div>
+      <div class="offer-actions">
+        <button class="btn btn-sm btn-primary" onclick="openShareModal('${o.id}')">📤 Partager</button>
+        <button class="btn btn-sm" onclick="previewOffer('${o.id}')">👁 Aperçu</button>
+        <button class="btn btn-sm" onclick="editOffer('${o.id}')">✏️</button>
+        <button class="btn btn-sm btn-danger" onclick="deleteOffer('${o.id}')">🗑</button>
+      </div>
+    </div>`;
+  }).join('') + '</div>';
+}
+
+function openOfferModal(id) {
+  const modal = document.getElementById('modal-offer');
+  if (id) {
+    const o = state.offers.find(x => x.id === id);
+    if (!o) return;
+    document.getElementById('offer-modal-title').textContent = "Modifier l'offre";
+    document.getElementById('offer-title').value = o.title;
+    document.getElementById('offer-category').value = o.category;
+    document.getElementById('offer-location').value = o.location;
+    document.getElementById('offer-mission').value = o.mission;
+    document.getElementById('offer-positions').value = o.positions;
+    document.getElementById('offer-profile').value = o.profile;
+    document.querySelectorAll('#offer-steps input').forEach(cb => { cb.checked = o.steps.includes(cb.value); });
+    modal.dataset.editId = id;
+  } else {
+    document.getElementById('offer-modal-title').textContent = 'Nouvelle offre de recrutement';
+    ['title','location','mission','positions','profile'].forEach(f => document.getElementById('offer-' + f).value = '');
+    document.getElementById('offer-category').selectedIndex = 0;
+    document.querySelectorAll('#offer-steps input').forEach((cb, i) => { cb.checked = i < 5; });
+    delete modal.dataset.editId;
+  }
+  modal.classList.add('active');
+}
+
+function saveOffer() {
+  const title = document.getElementById('offer-title').value.trim();
+  const mission = document.getElementById('offer-mission').value.trim();
+  const positions = document.getElementById('offer-positions').value.trim();
+  if (!title || !mission || !positions) { toast('Remplissez les champs obligatoires', 'error'); return; }
+  const offer = {
+    title, mission, positions,
+    category: document.getElementById('offer-category').value,
+    location: document.getElementById('offer-location').value.trim(),
+    profile: document.getElementById('offer-profile').value.trim(),
+    steps: Array.from(document.querySelectorAll('#offer-steps input:checked')).map(cb => cb.value),
+  };
+  const modal = document.getElementById('modal-offer');
+  const editId = modal.dataset.editId;
+  if (editId) {
+    const idx = state.offers.findIndex(o => o.id === editId);
+    state.offers[idx] = { ...state.offers[idx], ...offer };
+    toast('Offre mise à jour ✓', 'success');
+  } else {
+    offer.id = uid('of');
+    offer.createdAt = Date.now();
+    offer.views = 0;
+    state.offers.unshift(offer);
+    toast('Offre créée ✓ Prête à partager !', 'success');
+  }
+  saveState();
+  closeModal('modal-offer');
+  renderOffers();
+}
+
+function editOffer(id) { openOfferModal(id); }
+
+function deleteOffer(id) {
+  if (!confirm('Supprimer définitivement cette offre ?')) return;
+  state.offers = state.offers.filter(o => o.id !== id);
+  state.candidates = state.candidates.filter(c => c.offerId !== id);
+  saveState();
+  renderOffers();
+  toast('Offre supprimée', 'success');
+}
+
+function getShareUrl(offerId) {
+  const base = (state.settings.baseUrl || '').trim().replace(/\/$/, '')
+    || window.location.href.split('#')[0].split('?')[0];
+  return base + '#offer/' + offerId;
+}
+
+function waPhone(phone) {
+  const d = (phone || '').replace(/[^0-9]/g, '');
+  if (d.startsWith('0') && d.length === 10) return '590' + d.slice(1);
+  if (d.startsWith('590')) return d;
+  return d;
+}
+
+function openShareModal(offerId) {
+  const url = getShareUrl(offerId);
+  document.getElementById('share-link-display').textContent = url;
+  document.getElementById('modal-share').dataset.offerId = offerId;
+  document.getElementById('modal-share').classList.add('active');
+}
+
+function copyShareLink() {
+  const offerId = document.getElementById('modal-share').dataset.offerId;
+  const url = getShareUrl(offerId);
+  navigator.clipboard.writeText(url).then(() => toast('Lien copié ✓', 'success'));
+}
+
+function shareOn(platform) {
+  const offerId = document.getElementById('modal-share').dataset.offerId;
+  const offer = state.offers.find(o => o.id === offerId);
+  const url = getShareUrl(offerId);
+  const msg = `🌿 Opportunité Herbalife — ${offer.title}\n\n${offer.mission.substring(0, 140)}...\n\n👉 Postulez ici : ${url}`;
+  const enc = encodeURIComponent;
+  let link;
+  switch(platform) {
+    case 'whatsapp': link = `https://wa.me/?text=${enc(msg)}`; break;
+    case 'facebook': link = `https://www.facebook.com/sharer/sharer.php?u=${enc(url)}&quote=${enc(msg)}`; break;
+    case 'linkedin': link = `https://www.linkedin.com/sharing/share-offsetUrl?url=${enc(url)}`; break;
+    case 'telegram': link = `https://t.me/share/url?url=${enc(url)}&text=${enc(msg)}`; break;
+    case 'sms': link = `sms:?&body=${enc(msg)}`; break;
+    case 'email': link = `mailto:?subject=${enc('Opportunité Herbalife — ' + offer.title)}&body=${enc(msg)}`; break;
+  }
+  window.open(link, '_blank');
+}
+
+function previewOffer(id) {
+  window.location.hash = '#offer/' + id;
+}
+
+function renderCandidates() {
+  const search = (document.getElementById('candidate-search').value || '').toLowerCase();
+  const filter = document.getElementById('candidate-filter').value;
+  let list = state.candidates;
+  if (filter !== 'all') list = list.filter(c => c.status === filter);
+  if (search) list = list.filter(c => (c.firstname + ' ' + c.lastname + ' ' + c.email).toLowerCase().includes(search));
+  const container = document.getElementById('candidates-container');
+  if (list.length === 0) {
+    container.innerHTML = `<div class="empty-state"><div class="empty-state-icon">👥</div><h3>Aucune candidature</h3><p>Les candidatures reçues via vos offres apparaîtront ici.</p></div>`;
+    return;
+  }
+  container.innerHTML = list.map(c => {
+    const offer = state.offers.find(o => o.id === c.offerId);
+    const initials = (c.firstname[0] + (c.lastname[0] || '')).toUpperCase();
+    return `<div class="candidate-row" onclick="viewCandidate('${c.id}')" style="cursor:pointer">
+      <div class="candidate-avatar">${initials}</div>
+      <div class="candidate-info">
+        <div class="candidate-name">${c.firstname} ${c.lastname}</div>
+        <div class="candidate-meta">${c.email} · ${c.phone} · « ${offer ? offer.title : '?'} »</div>
+      </div>
+      <div class="status-pill status-${c.status}">${statusLabel(c.status)}</div>
+      <div style="font-size:12px;color:var(--text-muted)">${timeAgo(c.createdAt)}</div>
+    </div>`;
+  }).join('');
+}
+
+document.getElementById('candidate-search').addEventListener('input', renderCandidates);
+document.getElementById('candidate-filter').addEventListener('change', renderCandidates);
+
+function viewCandidate(id) {
+  const c = state.candidates.find(x => x.id === id);
+  if (!c) return;
+  const offer = state.offers.find(o => o.id === c.offerId);
+  const body = document.getElementById('candidate-detail-body');
+  body.innerHTML = `
+    <div style="display:flex;gap:14px;align-items:center;margin-bottom:20px;">
+      <div class="candidate-avatar" style="width:56px;height:56px;font-size:18px">${(c.firstname[0]+(c.lastname[0]||'')).toUpperCase()}</div>
+      <div>
+        <div style="font-weight:600;font-size:18px">${c.firstname} ${c.lastname}</div>
+        <div style="color:var(--text-muted);font-size:13px">${c.age ? c.age + ' ans · ' : ''}${c.city || ''}</div>
+      </div>
+      <div class="status-pill status-${c.status}" style="margin-left:auto">${statusLabel(c.status)}</div>
+    </div>
+
+    <div class="candidate-detail">
+      <div class="candidate-detail-label">Offre</div>
+      <div class="candidate-detail-value">${offer ? offer.title : 'Offre supprimée'}</div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
+      <div class="candidate-detail"><div class="candidate-detail-label">Email</div><div class="candidate-detail-value"><a href="mailto:${c.email}" style="color:var(--green-dark)">${c.email}</a></div></div>
+      <div class="candidate-detail"><div class="candidate-detail-label">Téléphone</div><div class="candidate-detail-value"><a href="tel:${c.phone}" style="color:var(--green-dark)">${c.phone}</a></div></div>
+    </div>
+
+    ${c.rdv ? `<div class="candidate-detail" style="background:var(--accent-light)"><div class="candidate-detail-label">Rendez-vous</div><div class="candidate-detail-value">📅 ${c.rdv}</div></div>` : ''}
+
+    <div class="candidate-detail"><div class="candidate-detail-label">Situation actuelle</div><div class="candidate-detail-value">${c.situation || 'Non renseigné'}</div></div>
+    <div class="candidate-detail"><div class="candidate-detail-label">Motivation</div><div class="candidate-detail-value">${c.motivation || 'Non renseigné'}</div></div>
+    <div class="candidate-detail"><div class="candidate-detail-label">Objectifs personnels</div><div class="candidate-detail-value">${c.objectifs || 'Non renseigné'}</div></div>
+    <div class="candidate-detail"><div class="candidate-detail-label">Disponibilité</div><div class="candidate-detail-value">${c.disponibilite || 'Non renseigné'}</div></div>
+    ${c.referrer ? `<div class="candidate-detail" style="background:var(--green-50)"><div class="candidate-detail-label">Recommandé(e) par</div><div class="candidate-detail-value">⭐ ${c.referrer}</div></div>` : ''}
+
+    <div style="display:flex;gap:8px;margin-top:20px;flex-wrap:wrap">
+      <a href="https://wa.me/${waPhone(c.phone)}?text=Bonjour%20${encodeURIComponent(c.firstname)}%2C%20je%20fais%20suite%20%C3%A0%20votre%20candidature%20Herbalife..." target="_blank" class="btn btn-sm btn-primary">💬 WhatsApp</a>
+      <a href="tel:${c.phone}" class="btn btn-sm">📞 Appeler</a>
+      <a href="mailto:${c.email}" class="btn btn-sm">📧 Email</a>
+      <button class="btn btn-sm" onclick="changeCandidateStatus('${c.id}')">Changer statut</button>
+      <button class="btn btn-sm btn-danger" onclick="deleteCandidate('${c.id}')">🗑 Supprimer</button>
+    </div>
+  `;
+  document.getElementById('modal-candidate').classList.add('active');
+}
+
+function changeCandidateStatus(id) {
+  const c = state.candidates.find(x => x.id === id);
+  const order = ['new','scheduled','done'];
+  const next = order[(order.indexOf(c.status) + 1) % order.length];
+  c.status = next;
+  saveState();
+  closeModal('modal-candidate');
+  renderCandidates();
+  toast('Statut mis à jour : ' + statusLabel(next), 'success');
+}
+
+function deleteCandidate(id) {
+  if (!confirm('Supprimer ce candidat ?')) return;
+  state.candidates = state.candidates.filter(c => c.id !== id);
+  saveState();
+  closeModal('modal-candidate');
+  renderCandidates();
+}
+
+function renderCalendar() {
+  const rdvs = state.candidates.filter(c => c.rdv).sort((a,b) => {
+    return new Date(a.rdvTimestamp || 0) - new Date(b.rdvTimestamp || 0);
+  });
+  const container = document.getElementById('calendar-container');
+  if (rdvs.length === 0) {
+    container.innerHTML = `<div class="empty-state"><div class="empty-state-icon">📅</div><h3>Aucun rendez-vous planifié</h3><p>Les RDV pris par vos candidats apparaîtront ici.</p></div>`;
+    return;
+  }
+  container.innerHTML = rdvs.map(c => {
+    const offer = state.offers.find(o => o.id === c.offerId);
+    return `<div class="candidate-row" onclick="viewCandidate('${c.id}')" style="cursor:pointer">
+      <div class="candidate-avatar">${(c.firstname[0]+(c.lastname[0]||'')).toUpperCase()}</div>
+      <div class="candidate-info">
+        <div class="candidate-name">${c.firstname} ${c.lastname}</div>
+        <div class="candidate-meta">📅 ${c.rdv} · « ${offer ? offer.title : '?'} »</div>
+      </div>
+      <div class="status-pill status-${c.status}">${statusLabel(c.status)}</div>
+      <div><a href="https://wa.me/${waPhone(c.phone)}" target="_blank" class="btn btn-sm" onclick="event.stopPropagation()">💬</a></div>
+    </div>`;
+  }).join('');
+}
+
+function renderSettings() {
+  document.getElementById('settings-name').value = state.settings.name;
+  document.getElementById('settings-whatsapp').value = state.settings.whatsapp;
+  document.getElementById('settings-email').value = state.settings.email || '';
+  document.getElementById('settings-zone').value = state.settings.zone;
+  document.getElementById('settings-baseurl').value = state.settings.baseUrl || '';
+  document.getElementById('settings-autoreply').value = state.settings.autoreply;
+  const lastExEl = document.getElementById('last-export-info');
+  if (lastExEl) {
+    lastExEl.textContent = state.settings.lastExport
+      ? 'Dernier export : ' + new Date(state.settings.lastExport).toLocaleDateString('fr-FR', {day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})
+      : 'Aucun export effectué.';
+  }
+}
+
+function saveSettings() {
+  state.settings.name = document.getElementById('settings-name').value;
+  state.settings.whatsapp = document.getElementById('settings-whatsapp').value;
+  state.settings.email = document.getElementById('settings-email').value;
+  state.settings.zone = document.getElementById('settings-zone').value;
+  state.settings.baseUrl = (document.getElementById('settings-baseurl').value || '').trim().replace(/\/$/, '');
+  state.settings.autoreply = document.getElementById('settings-autoreply').value;
+  saveState();
+  toast('Paramètres enregistrés ✓', 'success');
+}
+
+function exportData() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'herbalife-recrutement-' + new Date().toISOString().slice(0,10) + '.json';
+  a.click();
+  URL.revokeObjectURL(url);
+  state.settings.lastExport = Date.now();
+  saveState();
+  toast('Export téléchargé ✓', 'success');
+}
+
+function importData(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      const imported = JSON.parse(ev.target.result);
+      if (confirm('Remplacer toutes les données actuelles ?')) {
+        state = imported;
+        saveState();
+        toast('Données importées ✓', 'success');
+        switchView('dashboard');
+      }
+    } catch(err) { toast('Fichier invalide', 'error'); }
+  };
+  reader.readAsText(file);
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('active');
+}
+
+document.querySelectorAll('.modal-overlay').forEach(m => {
+  m.addEventListener('click', e => { if (e.target === m) m.classList.remove('active'); });
+});
+
+function renderPublicOffer(offerId) {
+  const offer = state.offers.find(o => o.id === offerId);
+  const container = document.getElementById('public-offer-container');
+  document.getElementById('app-header').style.display = 'none';
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-public').classList.add('active');
+
+  if (!offer) {
+    container.innerHTML = `<div class="empty-state" style="margin-top:60px"><div class="empty-state-icon">❌</div><h3>Offre introuvable</h3><p>Cette offre n'existe pas ou a été supprimée.</p></div>`;
+    return;
+  }
+
+  offer.views = (offer.views || 0) + 1;
+  saveState();
+
+  const stepLabels = {
+    formation: "Rejoindre le système de formation du sponsor",
+    stage: "Stage de 2 jours d'immersion",
+    challenge: "Challenge « Contrôle de poids »",
+    entretien: "Entretien sponsor — objectifs & plan d'action",
+    evolution: "Évolution : distributeur → superviseur",
+    plan: "Plan d'action hebdomadaire et mensuel"
+  };
+
+  container.innerHTML = `
+    <div class="public-hero">
+      <div class="public-hero-badge">${offer.category}</div>
+      <h1>${offer.title}</h1>
+      <p>${offer.location} · Une opportunité proposée par votre sponsor Herbalife</p>
+    </div>
+
+    <div style="max-width: 780px; margin: 0 auto;">
+
+      <div class="mission-block">
+        <h3><span class="mission-block-num">1</span>La mission</h3>
+        <div style="padding-left: 36px; line-height: 1.7;">${offer.mission.replace(/\n/g, '<br>')}</div>
+      </div>
+
+      <div class="mission-block">
+        <h3><span class="mission-block-num">2</span>Le profil recherché</h3>
+        <div style="padding-left: 36px;">
+          <div style="font-weight:500;margin-bottom:8px">Postes à pourvoir : <span style="color:var(--green-dark)">${offer.positions}</span></div>
+          ${offer.profile ? '<div style="line-height: 1.7;">' + offer.profile.replace(/\n/g, '<br>') + '</div>' : ''}
+        </div>
+      </div>
+
+      <div class="mission-block">
+        <h3><span class="mission-block-num">3</span>Votre parcours d'intégration</h3>
+        <ul>
+          ${offer.steps.map(s => '<li>' + (stepLabels[s] || s) + '</li>').join('')}
+        </ul>
+      </div>
+
+      <div id="apply-section" style="margin-top: 32px;"></div>
+    </div>
+  `;
+
+  renderApplyForm(offerId);
+}
+
+function renderApplyForm(offerId) {
+  const section = document.getElementById('apply-section');
+  section.innerHTML = `
+    <div class="form-card">
+      <h2 style="text-align:center; color: var(--green-dark);">🌿 Je postule</h2>
+      <p style="text-align:center; color: var(--text-muted); margin-bottom: 24px; font-size: 14px;">Remplissez ce formulaire — vous pourrez ensuite choisir un créneau de RDV téléphonique.</p>
+
+      <div class="form-section">
+        <div class="form-section-title">Informations personnelles</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Prénom <span class="required">*</span></label>
+            <input type="text" class="form-input" id="cand-firstname" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Nom <span class="required">*</span></label>
+            <input type="text" class="form-input" id="cand-lastname" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Âge</label>
+            <input type="number" class="form-input" id="cand-age" min="16" max="80">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Ville</label>
+            <input type="text" class="form-input" id="cand-city">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Email <span class="required">*</span></label>
+            <input type="email" class="form-input" id="cand-email" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Téléphone / WhatsApp <span class="required">*</span></label>
+            <input type="tel" class="form-input" id="cand-phone" placeholder="0690 XX XX XX" required>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title">Votre situation</div>
+        <div class="form-group">
+          <label class="form-label">Situation professionnelle actuelle</label>
+          <select class="form-select" id="cand-situation">
+            <option value="">Sélectionnez...</option>
+            <option>En emploi</option>
+            <option>En recherche d'emploi</option>
+            <option>Étudiant(e)</option>
+            <option>Indépendant(e) / auto-entrepreneur</option>
+            <option>En reconversion</option>
+            <option>Au foyer</option>
+            <option>Retraité(e)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Pourquoi ce projet vous intéresse ?</label>
+          <textarea class="form-textarea" id="cand-motivation" rows="3" placeholder="Partagez ce qui vous attire dans cette opportunité..."></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Vos objectifs personnels / professionnels</label>
+          <textarea class="form-textarea" id="cand-objectifs" rows="3" placeholder="Bien-être, revenus complémentaires, reconversion, indépendance..."></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Votre disponibilité</label>
+          <select class="form-select" id="cand-disponibilite">
+            <option value="">Sélectionnez...</option>
+            <option>Immédiate — temps plein</option>
+            <option>Immédiate — temps partiel</option>
+            <option>D'ici 1 mois</option>
+            <option>D'ici 3 mois</option>
+            <option>Weekends uniquement</option>
+            <option>À discuter</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Recommandé(e) par</label>
+          <input type="text" class="form-input" id="cand-referrer" placeholder="Nom de la personne qui vous a parlé de cette opportunité (facultatif)">
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn btn-primary" style="width:100%;padding:14px;font-size:15px" onclick="submitApplication('${offerId}')">Envoyer ma candidature →</button>
+      </div>
+    </div>
+  `;
+}
+
+function submitApplication(offerId) {
+  const firstname = document.getElementById('cand-firstname').value.trim();
+  const lastname = document.getElementById('cand-lastname').value.trim();
+  const email = document.getElementById('cand-email').value.trim();
+  const phone = document.getElementById('cand-phone').value.trim();
+  if (!firstname || !lastname || !email || !phone) { toast('Remplissez les champs obligatoires', 'error'); return; }
+  if (!/^\S+@\S+\.\S+$/.test(email)) { toast('Email invalide', 'error'); return; }
+
+  const candidate = {
+    id: uid('c'),
+    offerId,
+    firstname, lastname, email, phone,
+    age: document.getElementById('cand-age').value,
+    city: document.getElementById('cand-city').value.trim(),
+    situation: document.getElementById('cand-situation').value,
+    motivation: document.getElementById('cand-motivation').value.trim(),
+    objectifs: document.getElementById('cand-objectifs').value.trim(),
+    disponibilite: document.getElementById('cand-disponibilite').value,
+    referrer: (document.getElementById('cand-referrer') ? document.getElementById('cand-referrer').value.trim() : ''),
+    status: 'new',
+    createdAt: Date.now(),
+    rdv: null,
+    rdvTimestamp: null
+  };
+  state.candidates.unshift(candidate);
+  saveState();
+
+  showSuccessAndSchedule(candidate);
+}
+
+function showSuccessAndSchedule(candidate) {
+  const section = document.getElementById('apply-section');
+  section.innerHTML = `
+    <div class="form-card">
+      <div class="success-screen">
+        <div class="success-icon">✓</div>
+        <h2 style="color: var(--green-dark); margin-bottom: 8px;">Candidature reçue !</h2>
+        <p style="color: var(--text-muted); max-width: 480px; margin: 0 auto 20px; white-space: pre-line; line-height: 1.7;">${state.settings.autoreply}</p>
+      </div>
+
+      <div style="border-top: 1px solid var(--border); padding-top: 24px;">
+        <h3 style="text-align:center; margin-bottom: 8px;">📅 Choisissez votre créneau de RDV</h3>
+        <p style="text-align:center; color: var(--text-muted); font-size: 13px; margin-bottom: 20px;">Entretien téléphonique de 20 à 30 minutes avec votre sponsor.</p>
+        <div class="calendar-grid" id="calendar-slots"></div>
+        <div id="rdv-confirm" style="margin-top: 20px;"></div>
+      </div>
+    </div>
+  `;
+  renderSlots(candidate.id);
+}
+
+function renderSlots(candidateId) {
+  const grid = document.getElementById('calendar-slots');
+  const slots = [];
+  const today = new Date();
+  const hours = ['09:00', '11:00', '14:00', '16:00', '18:00'];
+  const days = ['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];
+  for (let d = 1; d <= 7; d++) {
+    const date = new Date(today); date.setDate(today.getDate() + d);
+    if (date.getDay() === 0) continue;
+    hours.forEach(h => {
+      const dt = new Date(date); const [hh,mm] = h.split(':'); dt.setHours(+hh,+mm,0,0);
+      slots.push({
+        ts: dt.getTime(),
+        label: `${date.getDate()}/${date.getMonth()+1} ${h}`,
+        day: days[date.getDay()],
+        date: date.getDate() + '/' + (date.getMonth()+1),
+        time: h
+      });
+    });
+  }
+  grid.innerHTML = slots.slice(0, 18).map(s =>
+    `<div class="slot" data-ts="${s.ts}" onclick="selectSlot(this, '${candidateId}')">
+      <div class="slot-day">${s.day}</div>
+      <div class="slot-date">${s.date}</div>
+      <div class="slot-time">${s.time}</div>
+    </div>`).join('');
+}
+
+function selectSlot(el, candidateId) {
+  document.querySelectorAll('.slot').forEach(s => s.classList.remove('selected'));
+  el.classList.add('selected');
+  const ts = parseInt(el.dataset.ts);
+  const dt = new Date(ts);
+  const label = `${dt.toLocaleDateString('fr-FR', {weekday:'long', day:'numeric', month:'long'})} à ${dt.getHours()}h${dt.getMinutes().toString().padStart(2,'0')}`;
+  document.getElementById('rdv-confirm').innerHTML = `
+    <div style="background: var(--green-light); padding: 16px; border-radius: var(--radius); margin-bottom: 12px;">
+      <div style="font-weight: 500; color: var(--green-dark);">RDV sélectionné : ${label}</div>
+    </div>
+    <button class="btn btn-primary" style="width:100%; padding:14px" onclick="confirmRdv('${candidateId}', ${ts}, '${label.replace(/'/g,"\\'")}')">✓ Confirmer ce rendez-vous</button>
+  `;
+}
+
+function confirmRdv(candidateId, ts, label) {
+  const c = state.candidates.find(x => x.id === candidateId);
+  if (!c) return;
+  c.rdv = label;
+  c.rdvTimestamp = ts;
+  c.status = 'scheduled';
+  saveState();
+
+  const offer = state.offers.find(o => o.id === c.offerId);
+  const supervisorPhone = state.settings.whatsapp.replace(/\D/g,'');
+  const phoneForWa = supervisorPhone.startsWith('0') ? '590' + supervisorPhone.substring(1) : supervisorPhone;
+  const notifMsg = `🌿 NOUVEAU CANDIDAT HERBALIFE\n\n👤 ${c.firstname} ${c.lastname}\n📧 ${c.email}\n📱 ${c.phone}\n${c.city ? '📍 ' + c.city + '\n' : ''}${c.age ? '🎂 ' + c.age + ' ans\n' : ''}\n💼 Offre : ${offer ? offer.title : '?'}\n📅 RDV : ${label}\n\n💬 Motivation : ${c.motivation || '(non renseigné)'}\n\n🎯 Objectifs : ${c.objectifs || '(non renseigné)'}`;
+  const waLink = `https://wa.me/${phoneForWa}?text=${encodeURIComponent(notifMsg)}`;
+
+  document.getElementById('apply-section').innerHTML = `
+    <div class="form-card">
+      <div class="success-screen">
+        <div class="success-icon" style="background: var(--accent-light); color: var(--accent)">📅</div>
+        <h2 style="color: var(--green-dark);">Rendez-vous confirmé !</h2>
+        <p style="font-size: 16px; margin: 16px 0; font-weight: 500;">${label}</p>
+        <p style="color: var(--text-muted); max-width: 480px; margin: 0 auto 24px;">Votre sponsor a été notifié par WhatsApp. Vous recevrez un rappel 24h avant le rendez-vous.</p>
+
+        <div style="background: var(--green-50); padding: 20px; border-radius: var(--radius); text-align: left; max-width: 500px; margin: 0 auto 20px;">
+          <div style="font-weight: 500; margin-bottom: 10px; color: var(--green-dark);">Prochaines étapes</div>
+          <div style="font-size: 14px; line-height: 1.8;">
+            1. Entretien téléphonique à la date choisie<br>
+            2. Stage d'immersion de 2 jours<br>
+            3. Inscription au challenge « Contrôle de poids »<br>
+            4. Définition de votre plan d'action personnalisé
+          </div>
+        </div>
+
+        <a href="${waLink}" target="_blank" class="btn btn-primary" style="padding: 14px 24px;">
+          💬 Notifier mon sponsor sur WhatsApp
+        </a>
+        <p style="font-size:12px;color:var(--text-muted);margin-top:12px">Cliquez pour finaliser l'envoi de votre candidature à votre sponsor</p>
+      </div>
+    </div>
+  `;
+
+  setTimeout(() => { window.open(waLink, '_blank'); }, 500);
+}
+
+function handleRoute() {
+  const hash = window.location.hash;
+  const m = hash.match(/^#offer\/(.+)$/);
+  if (m) {
+    renderPublicOffer(m[1]);
+  } else {
+    document.getElementById('app-header').style.display = '';
+    switchView('dashboard');
+  }
+}
+window.addEventListener('hashchange', handleRoute);
+
+loadState();
+handleRoute();
+</script>
+
+</body>
+</html>
